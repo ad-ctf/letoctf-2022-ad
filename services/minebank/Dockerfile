@@ -1,10 +1,11 @@
-FROM node:13
+FROM node:16
 
 WORKDIR /app
 
 COPY ./app/package.json .
+COPY ./app/package-lock.json .
 
-RUN npm install --only=production
+RUN npm ci --only=production
 
 COPY ./app .
 

@@ -1,11 +1,31 @@
 from base64 import b64encode, b64decode
-from typing import Any
 
-from gornilo.http_clients import requests_with_retries
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from crypto.private_key import PrivateKey
 from crypto.public_key import PublicKey
 from models import *
+
+
+def requests_with_retries(
+    retries=3,
+    backoff_factor=0.3,
+    status_forcelist=(400, 404, 500, 502),
+    session=None,
+):
+    session = session or requests.Session()
+    retry = Retry(
+        total=retries,
+        read=retries,
+        connect=retries,
+        backoff_factor=backoff_factor,
+        status_forcelist=status_forcelist,
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("http://", adapter)
+    return session
 
 
 class API:
