@@ -1,0 +1,33 @@
+services:
+  cat_farm:
+    name: Cat Farm
+    checker:
+      basedir: ./checkers/cat_farm
+      script: ./cat_farm.checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/cat_farm
+  mailbox:
+    name: Mailbox
+    checker:
+      basedir: ./checkers/mailbox
+      script: ./mailbox.checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/mailbox
+  minebank:
+    name: Minebank
+    checker:
+      basedir: ./checkers/minebank
+      script: ./minebank.checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/minebank
+  oh_my_cubes:
+    name: Oh My Cubes
+    checker:
+      basedir: ./checkers/oh_my_cubes
+      script: ./oh_my_cubes.checker.py
+      setup: python3 -m pip install --break-system-packages gornilo==0.9.3
+    vuln:
+      basedir: ./services/oh_my_cubes
