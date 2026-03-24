@@ -14,7 +14,7 @@ COPY service service
 
 WORKDIR /app/service
 RUN go mod download
-RUN go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+RUN go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2.0
 
 RUN make
 
